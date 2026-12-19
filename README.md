@@ -1,5 +1,7 @@
 # Telecue
 
+[![Tests](https://github.com/navi705/telecue/actions/workflows/tests.yml/badge.svg)](https://github.com/navi705/telecue/actions/workflows/tests.yml)
+
 Telecue is a Chrome extension that sends videos from your browser to a Chromecast or Google TV and keeps a queue of what plays next. It does not cast the tab. The TV gets the original video stream (found with [yt-dlp](https://github.com/yt-dlp/yt-dlp)), so you keep full quality, up to 4K60, with no re-encoding and no lag from screen capture.
 
 I built it because I wanted the TV to work like a playlist I control from the PC: right-click a link, pick "play next", and keep browsing.

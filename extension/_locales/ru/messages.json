@@ -1,0 +1,586 @@
+{
+  "extName": {
+    "message": "Telecue"
+  },
+  "extDescription": {
+    "message": "Воспроизводит видео с любого сайта на Chromecast или Google TV прямым потоком, с очередью."
+  },
+  "menuPlayNow": {
+    "message": "Воспроизвести сейчас"
+  },
+  "menuPlayNext": {
+    "message": "Воспроизвести следующим"
+  },
+  "menuAddEnd": {
+    "message": "Добавить в очередь"
+  },
+  "cmdOpenPopup": {
+    "message": "Открыть окно Telecue"
+  },
+  "cmdTogglePlay": {
+    "message": "Пауза или воспроизведение на телевизоре"
+  },
+  "cmdNextItem": {
+    "message": "Перейти к следующему в очереди"
+  },
+  "cmdAddTabEnd": {
+    "message": "Добавить текущую вкладку в очередь"
+  },
+  "hostConnecting": {
+    "message": "Запуск хоста Telecue..."
+  },
+  "hostOffline": {
+    "message": "Хост Telecue не запущен"
+  },
+  "hostMissing": {
+    "message": "Хост Telecue не установлен."
+  },
+  "hostMissingHint": {
+    "message": "Запустите install.ps1 из папки host репозитория Telecue и попробуйте снова."
+  },
+  "hostFailed": {
+    "message": "Не удалось запустить хост Telecue."
+  },
+  "hostStopped": {
+    "message": "Хост Telecue остановлен."
+  },
+  "connect": {
+    "message": "Подключиться"
+  },
+  "conn_connected": {
+    "message": "Телевизор подключён"
+  },
+  "conn_connecting": {
+    "message": "Подключение к телевизору"
+  },
+  "conn_disconnected": {
+    "message": "Телевизор не подключён"
+  },
+  "conn_lost": {
+    "message": "Связь с телевизором потеряна"
+  },
+  "conn_failed": {
+    "message": "Не удалось подключиться к телевизору"
+  },
+  "conn_failed_resolve": {
+    "message": "Телевизор не найден"
+  },
+  "noDevice": {
+    "message": "Нет телевизора"
+  },
+  "chooseDevice": {
+    "message": "Выберите телевизор"
+  },
+  "openOptions": {
+    "message": "Настройки"
+  },
+  "nothingPlaying": {
+    "message": "Ничего не воспроизводится"
+  },
+  "externalPlaying": {
+    "message": "Воспроизводится из другого приложения"
+  },
+  "quality": {
+    "message": "Качество"
+  },
+  "qualityAuto": {
+    "message": "Авто"
+  },
+  "qualityAutoLabel": {
+    "message": "Авто ($LABEL$)",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "seek": {
+    "message": "Позиция"
+  },
+  "prev": {
+    "message": "Предыдущее"
+  },
+  "play": {
+    "message": "Воспроизвести"
+  },
+  "pause": {
+    "message": "Пауза"
+  },
+  "next": {
+    "message": "Следующее"
+  },
+  "stop": {
+    "message": "Стоп"
+  },
+  "mute": {
+    "message": "Выключить звук"
+  },
+  "unmute": {
+    "message": "Включить звук"
+  },
+  "volume": {
+    "message": "Громкость"
+  },
+  "thisTab": {
+    "message": "Эта вкладка:"
+  },
+  "addNow": {
+    "message": "Сейчас"
+  },
+  "addNowLabel": {
+    "message": "Воспроизвести эту вкладку сейчас"
+  },
+  "addNext": {
+    "message": "Следующей"
+  },
+  "addNextLabel": {
+    "message": "Воспроизвести эту вкладку следующей"
+  },
+  "addEnd": {
+    "message": "В конец"
+  },
+  "addEndLabel": {
+    "message": "Добавить эту вкладку в конец очереди"
+  },
+  "tabNotCastable": {
+    "message": "Воспроизводить можно только страницы http и https"
+  },
+  "queue": {
+    "message": "Очередь"
+  },
+  "upNext": {
+    "message": "далее: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "showHistory": {
+    "message": "История ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hideHistory": {
+    "message": "Скрыть историю"
+  },
+  "clear": {
+    "message": "Очистить"
+  },
+  "clearLabel": {
+    "message": "Удалить всё, кроме текущего"
+  },
+  "queueEmpty": {
+    "message": "Очередь пуста. Нажмите правой кнопкой на видео, ссылку или страницу и выберите Telecue."
+  },
+  "remove": {
+    "message": "Удалить"
+  },
+  "itemBusy": {
+    "message": "Подготовка"
+  },
+  "itemError": {
+    "message": "Ошибка: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "dismiss": {
+    "message": "Закрыть"
+  },
+  "toast_resolve_failed": {
+    "message": "Не удалось открыть «$TITLE$»: $DETAIL$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_added_playlist": {
+    "message": "Добавлено из плейлиста «$TITLE$»: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "title": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_added_playlist_untitled": {
+    "message": "Добавлено из плейлиста: $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_nothing_castable": {
+    "message": "Для «$TITLE$» нет потока, который может воспроизвести телевизор",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_prepare_failed": {
+    "message": "Не удалось подготовить «$TITLE$»: $DETAIL$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_tv_not_found": {
+    "message": "Телевизор не найден. Он включён и в той же сети?"
+  },
+  "toast_taken_over": {
+    "message": "Телевизор переключился на другое приложение"
+  },
+  "toast_tv_retry": {
+    "message": "Телевизор не смог воспроизвести $FORMAT$ ($DETAIL$), пробую другой формат",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_tv_failed": {
+    "message": "Телевизор не смог воспроизвести «$TITLE$»: $DETAIL$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_sb_skipped": {
+    "message": "Пропущено: $CATEGORY$",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_update_ready": {
+    "message": "Готов yt-dlp $VERSION$: включится при следующем запуске Telecue",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_not_http": {
+    "message": "Воспроизводить можно только ссылки http и https"
+  },
+  "toast_player_locked": {
+    "message": "Видео играет в плеере с сайта $SITE$. Нажмите «Сейчас» в Telecue и разрешите доступ к этому плееру.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "player.example"
+      }
+    }
+  },
+  "toast_start_video": {
+    "message": "На странице «$TITLE$» видео не найдено. Запустите видео на странице и попробуйте снова.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Episode 1"
+      }
+    }
+  },
+  "toast_command_failed": {
+    "message": "Команда не выполнена: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "thisFormat": {
+    "message": "этот формат"
+  },
+  "sb_sponsor": {
+    "message": "Спонсорская реклама"
+  },
+  "sb_selfpromo": {
+    "message": "Самореклама"
+  },
+  "sb_interaction": {
+    "message": "Просьба подписаться или поставить лайк"
+  },
+  "sb_intro": {
+    "message": "Заставка"
+  },
+  "sb_outro": {
+    "message": "Концовка и титры"
+  },
+  "sb_preview": {
+    "message": "Анонс и краткий пересказ"
+  },
+  "sb_music_offtopic": {
+    "message": "Немузыкальная часть клипа"
+  },
+  "sb_filler": {
+    "message": "Отступления не по теме"
+  },
+  "sectionTv": {
+    "message": "Телевизор"
+  },
+  "deviceLabel": {
+    "message": "Воспроизводить на"
+  },
+  "deviceAuto": {
+    "message": "Автоматически (единственный найденный)"
+  },
+  "deviceOffline": {
+    "message": "Сохранённый телевизор (сейчас не найден)"
+  },
+  "refreshDevices": {
+    "message": "Обновить список"
+  },
+  "sectionVideo": {
+    "message": "Видео"
+  },
+  "codecsLabel": {
+    "message": "Кодеки в порядке предпочтения"
+  },
+  "codecsHint": {
+    "message": "Используется первый кодек из списка, который есть у видео. Снимите отметку с кодеков, которые телевизор не поддерживает."
+  },
+  "moveUp": {
+    "message": "Переместить $NAME$ выше",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveDown": {
+    "message": "Переместить $NAME$ ниже",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxHeight": {
+    "message": "Максимальное разрешение"
+  },
+  "maxFps": {
+    "message": "Максимальная частота кадров"
+  },
+  "fps": {
+    "message": "$FPS$ кадров/с",
+    "placeholders": {
+      "fps": {
+        "content": "$1"
+      }
+    }
+  },
+  "hdr": {
+    "message": "Разрешить HDR"
+  },
+  "hdrHint": {
+    "message": "Только если телевизор правильно показывает HDR, иначе цвета будут блёклыми."
+  },
+  "sectionAudio": {
+    "message": "Звук"
+  },
+  "audioLabel": {
+    "message": "Аудиокодек"
+  },
+  "audio_aac": {
+    "message": "AAC (для старых ТВ)"
+  },
+  "audio_opus": {
+    "message": "Opus (лучший звук)"
+  },
+  "sectionSponsor": {
+    "message": "SponsorBlock"
+  },
+  "sponsorblock": {
+    "message": "Пропускать фрагменты, отмеченные в SponsorBlock"
+  },
+  "sbCategories": {
+    "message": "Что пропускать"
+  },
+  "sectionHost": {
+    "message": "Хост"
+  },
+  "idleMinutes": {
+    "message": "Останавливать хост после простоя, минут"
+  },
+  "idleHint": {
+    "message": "0: не останавливать, хост работает, пока открыт Chrome."
+  },
+  "autoUpdate": {
+    "message": "Обновлять yt-dlp автоматически"
+  },
+  "hostVersion": {
+    "message": "Версия хоста $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Быстрые клавиши"
+  },
+  "shortcutsHint": {
+    "message": "Работают только в Chrome, и менять их можно только на странице Chrome."
+  },
+  "shortcutNotSet": {
+    "message": "Не задано"
+  },
+  "saved": {
+    "message": "Сохранено"
+  },
+  "toast_playlist_failed": {
+    "message": "Не удалось получить остальное из плейлиста: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "withList": {
+    "message": "Вместе с остальным плейлистом / миксом"
+  },
+  "withListLabel": {
+    "message": "Добавить и следующие видео, в том порядке, что на этой странице"
+  },
+  "openPanel": {
+    "message": "Открыть в боковой панели"
+  },
+  "menuOpenPanel": {
+    "message": "Открыть плеер в боковой панели"
+  },
+  "cmdOpenPanel": {
+    "message": "Открыть плеер в боковой панели"
+  },
+  "closeSettings": {
+    "message": "Назад к плееру"
+  },
+  "tabHidden": {
+    "message": "Chrome показывает боковой панели адрес вкладки, только когда вы обратились к Telecue на ней: нажмите на странице правой кнопкой и выберите Telecue."
+  },
+  "sectionPlayer": {
+    "message": "Плеер"
+  },
+  "toolbarLabel": {
+    "message": "Кнопка на панели инструментов открывает"
+  },
+  "toolbar_popup": {
+    "message": "Всплывающее окно"
+  },
+  "toolbar_panel": {
+    "message": "Боковую панель"
+  },
+  "toolbarHint": {
+    "message": "Боковая панель остаётся открытой рядом со страницами, пока вы их листаете."
+  },
+  "globalKeys": {
+    "message": "Глобальные сочетания"
+  },
+  "globalKeysHint": {
+    "message": "Работают в любой программе, пока Telecue запущен. Нажмите на сочетание и затем новые клавиши; Backspace убирает его."
+  },
+  "hotkey_toggle": {
+    "message": "Пауза или продолжить"
+  },
+  "hotkey_next": {
+    "message": "Следующее"
+  },
+  "hotkey_prev": {
+    "message": "Предыдущее"
+  },
+  "hotkey_volume_up": {
+    "message": "Громче"
+  },
+  "hotkey_volume_down": {
+    "message": "Тише"
+  },
+  "hotkey_mute": {
+    "message": "Выключить или включить звук"
+  },
+  "pressKeys": {
+    "message": "Нажмите клавиши..."
+  },
+  "hotkeyTaken": {
+    "message": "Эти клавиши заняты другой программой"
+  },
+  "hotkeysUnsupported": {
+    "message": "Глобальные сочетания работают только в Windows."
+  },
+  "mediaKeys": {
+    "message": "Ещё и мультимедийные клавиши клавиатуры (пауза, следующее, предыдущее)"
+  },
+  "mediaKeysTaken": {
+    "message": "Мультимедийные клавиши заняты другой программой (часто музыкальным плеером)."
+  },
+  "playerKeys": {
+    "message": "В плеере"
+  },
+  "playerKeysHint": {
+    "message": "Работают, когда фокус в окне плеера или в боковой панели."
+  },
+  "keySeek": {
+    "message": "Назад или вперёд на 10 секунд"
+  },
+  "keyVolume": {
+    "message": "Громкость"
+  },
+  "keyNextPrev": {
+    "message": "Следующее или предыдущее"
+  },
+  "chromeKeys": {
+    "message": "Сочетания Chrome"
+  },
+  "changeInChrome": {
+    "message": "Изменить в Chrome"
+  },
+  "changeShortcut": {
+    "message": "Изменить сочетание: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "clearShortcut": {
+    "message": "Убрать сочетание: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "needModifier": {
+    "message": "$KEYS$ нельзя: добавьте Ctrl, Alt или Win (F13-F24 работают и без них).",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      }
+    }
+  }
+}

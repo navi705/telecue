@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Telecue</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <span id="connDot" class="dot" role="img"></span>
+    <span id="deviceName" class="device-name"></span>
+    <select id="deviceSelect" class="device-select" data-i18n-label="chooseDevice" hidden></select>
+    <button id="panelButton" class="icon-button" type="button" data-icon="panel" data-i18n-label="openPanel" hidden></button>
+    <button id="optionsButton" class="icon-button" type="button" data-icon="settings" data-i18n-label="openOptions" aria-expanded="false"></button>
+  </header>
+
+  <section id="notice" class="notice" hidden>
+    <p id="noticeText" class="notice-text"></p>
+    <p id="noticeHint" class="notice-hint" hidden></p>
+    <button id="connectButton" class="text-button" type="button" data-i18n="connect" hidden></button>
+  </section>
+
+  <main id="main" class="main" hidden>
+    <section class="now" aria-labelledby="nowTitle">
+      <div class="now-row">
+        <div class="thumb now-thumb"><img id="nowThumb" alt="" referrerpolicy="no-referrer" hidden></div>
+        <div class="now-meta">
+          <a id="nowTitle" class="now-title" href="#"></a>
+          <div class="now-sub">
+            <span id="nowSite" class="site"></span>
+            <span id="nowLabel" class="quality-label"></span>
+            <select id="qualitySelect" class="quality-select" data-i18n-label="quality" hidden></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="seek-row">
+        <span id="elapsed" class="time">0:00</span>
+        <input id="seek" class="seek" type="range" min="0" max="0" step="1" value="0" data-i18n-label="seek">
+        <span id="total" class="time"></span>
+      </div>
+
+      <div class="controls">
+        <button id="prevButton" class="icon-button" type="button" data-icon="prev" data-i18n-label="prev"></button>
+        <button id="playButton" class="icon-button play" type="button" data-icon="play" data-i18n-label="play"></button>
+        <button id="nextButton" class="icon-button" type="button" data-icon="next" data-i18n-label="next"></button>
+        <button id="stopButton" class="icon-button" type="button" data-icon="stop" data-i18n-label="stop"></button>
+        <span class="spacer"></span>
+        <button id="muteButton" class="icon-button" type="button" data-icon="volume" data-i18n-label="mute"></button>
+        <input id="volume" class="volume" type="range" min="0" max="100" step="1" value="0" data-i18n-label="volume">
+        <output id="volumeValue" class="volume-value" for="volume" aria-hidden="true"></output>
+      </div>
+    </section>
+
+    <section class="add-row">
+      <span class="add-label" data-i18n="thisTab"></span>
+      <button class="text-button" type="button" data-where="now" data-i18n="addNow" data-i18n-label="addNowLabel"></button>
+      <button class="text-button" type="button" data-where="next" data-i18n="addNext" data-i18n-label="addNextLabel"></button>
+      <button class="text-button" type="button" data-where="end" data-i18n="addEnd" data-i18n-label="addEndLabel"></button>
+      <label id="listToggle" class="list-toggle" data-i18n-title="withListLabel" hidden>
+        <input id="withList" type="checkbox">
+        <span data-i18n="withList"></span>
+      </label>
+      <p id="tabHint" class="tab-hint" data-i18n="tabHidden" hidden></p>
+    </section>
+
+    <section class="queue" aria-labelledby="queueHeading">
+      <div class="queue-head">
+        <h2 id="queueHeading" data-i18n="queue"></h2>
+        <span id="queueCount" class="queue-count"></span>
+        <span class="spacer"></span>
+        <button id="historyButton" class="text-button small" type="button" aria-expanded="false" hidden></button>
+        <button id="clearButton" class="text-button small" type="button" data-i18n="clear" data-i18n-title="clearLabel"></button>
+      </div>
+      <ol id="queueList" class="queue-list"></ol>
+      <p id="queueEmpty" class="queue-empty" data-i18n="queueEmpty" hidden></p>
+    </section>
+  </main>
+
+  <section id="settingsView" class="settings-view" hidden>
+    <iframe id="settingsFrame" class="settings-frame" data-i18n-title="openOptions"></iframe>
+  </section>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

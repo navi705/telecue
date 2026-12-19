@@ -1,0 +1,586 @@
+{
+  "extName": {
+    "message": "Telecue"
+  },
+  "extDescription": {
+    "message": "Play videos from any site on your Chromecast or Google TV as a direct stream, with a queue."
+  },
+  "menuPlayNow": {
+    "message": "Play now"
+  },
+  "menuPlayNext": {
+    "message": "Play next"
+  },
+  "menuAddEnd": {
+    "message": "Add to queue"
+  },
+  "cmdOpenPopup": {
+    "message": "Open the Telecue popup"
+  },
+  "cmdTogglePlay": {
+    "message": "Play or pause on the TV"
+  },
+  "cmdNextItem": {
+    "message": "Play the next item in the queue"
+  },
+  "cmdAddTabEnd": {
+    "message": "Add the current tab to the queue"
+  },
+  "hostConnecting": {
+    "message": "Starting the Telecue host..."
+  },
+  "hostOffline": {
+    "message": "The Telecue host is not running"
+  },
+  "hostMissing": {
+    "message": "The Telecue host is not installed."
+  },
+  "hostMissingHint": {
+    "message": "Run install.ps1 from the host folder of the Telecue repository, then try again."
+  },
+  "hostFailed": {
+    "message": "The Telecue host could not start."
+  },
+  "hostStopped": {
+    "message": "The Telecue host has stopped."
+  },
+  "connect": {
+    "message": "Connect"
+  },
+  "conn_connected": {
+    "message": "Connected to the TV"
+  },
+  "conn_connecting": {
+    "message": "Connecting to the TV"
+  },
+  "conn_disconnected": {
+    "message": "TV not connected"
+  },
+  "conn_lost": {
+    "message": "Connection to the TV lost"
+  },
+  "conn_failed": {
+    "message": "Could not connect to the TV"
+  },
+  "conn_failed_resolve": {
+    "message": "TV not found"
+  },
+  "noDevice": {
+    "message": "No TV"
+  },
+  "chooseDevice": {
+    "message": "Choose a TV"
+  },
+  "openOptions": {
+    "message": "Settings"
+  },
+  "nothingPlaying": {
+    "message": "Nothing is playing"
+  },
+  "externalPlaying": {
+    "message": "Playing from another app"
+  },
+  "quality": {
+    "message": "Quality"
+  },
+  "qualityAuto": {
+    "message": "Auto"
+  },
+  "qualityAutoLabel": {
+    "message": "Auto ($LABEL$)",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
+  "seek": {
+    "message": "Position"
+  },
+  "prev": {
+    "message": "Previous"
+  },
+  "play": {
+    "message": "Play"
+  },
+  "pause": {
+    "message": "Pause"
+  },
+  "next": {
+    "message": "Next"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "mute": {
+    "message": "Mute"
+  },
+  "unmute": {
+    "message": "Unmute"
+  },
+  "volume": {
+    "message": "Volume"
+  },
+  "thisTab": {
+    "message": "This tab:"
+  },
+  "addNow": {
+    "message": "Now"
+  },
+  "addNowLabel": {
+    "message": "Play this tab now"
+  },
+  "addNext": {
+    "message": "Next"
+  },
+  "addNextLabel": {
+    "message": "Play this tab next"
+  },
+  "addEnd": {
+    "message": "End"
+  },
+  "addEndLabel": {
+    "message": "Add this tab to the end of the queue"
+  },
+  "tabNotCastable": {
+    "message": "Only http and https pages can be played"
+  },
+  "queue": {
+    "message": "Queue"
+  },
+  "upNext": {
+    "message": "$COUNT$ up next",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "showHistory": {
+    "message": "History ($COUNT$)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "hideHistory": {
+    "message": "Hide history"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "clearLabel": {
+    "message": "Remove everything except the current item"
+  },
+  "queueEmpty": {
+    "message": "The queue is empty. Right-click a video, link or page and choose Telecue."
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "itemBusy": {
+    "message": "Preparing"
+  },
+  "itemError": {
+    "message": "Error: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "dismiss": {
+    "message": "Dismiss"
+  },
+  "toast_resolve_failed": {
+    "message": "Could not open \"$TITLE$\": $DETAIL$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_added_playlist": {
+    "message": "Added $COUNT$ from the playlist \"$TITLE$\"",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "title": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_added_playlist_untitled": {
+    "message": "Added $COUNT$ from the playlist",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_nothing_castable": {
+    "message": "\"$TITLE$\" has no stream the TV can play",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_prepare_failed": {
+    "message": "Could not prepare \"$TITLE$\": $DETAIL$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_tv_not_found": {
+    "message": "TV not found. Is it on and on the same network?"
+  },
+  "toast_taken_over": {
+    "message": "Another app took over the TV"
+  },
+  "toast_tv_retry": {
+    "message": "The TV could not play $FORMAT$ ($DETAIL$), trying another format",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_tv_failed": {
+    "message": "The TV could not play \"$TITLE$\": $DETAIL$",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      },
+      "detail": {
+        "content": "$2"
+      }
+    }
+  },
+  "toast_sb_skipped": {
+    "message": "Skipped: $CATEGORY$",
+    "placeholders": {
+      "category": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_update_ready": {
+    "message": "yt-dlp $VERSION$ is ready: it is used from the next start of Telecue",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_not_http": {
+    "message": "Only http and https links can be played"
+  },
+  "toast_player_locked": {
+    "message": "The video plays in a player from $SITE$. Press Now in Telecue and allow access to that player.",
+    "placeholders": {
+      "site": {
+        "content": "$1",
+        "example": "player.example"
+      }
+    }
+  },
+  "toast_start_video": {
+    "message": "No video found on \"$TITLE$\". Start the video on the page, then try again.",
+    "placeholders": {
+      "title": {
+        "content": "$1",
+        "example": "Episode 1"
+      }
+    }
+  },
+  "toast_command_failed": {
+    "message": "Command failed: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "thisFormat": {
+    "message": "this format"
+  },
+  "sb_sponsor": {
+    "message": "Sponsor"
+  },
+  "sb_selfpromo": {
+    "message": "Self-promotion"
+  },
+  "sb_interaction": {
+    "message": "Reminder to like or subscribe"
+  },
+  "sb_intro": {
+    "message": "Intro"
+  },
+  "sb_outro": {
+    "message": "Outro and credits"
+  },
+  "sb_preview": {
+    "message": "Preview and recap"
+  },
+  "sb_music_offtopic": {
+    "message": "Non-music part of a music video"
+  },
+  "sb_filler": {
+    "message": "Filler and tangents"
+  },
+  "sectionTv": {
+    "message": "TV"
+  },
+  "deviceLabel": {
+    "message": "Play on"
+  },
+  "deviceAuto": {
+    "message": "Automatic (the only TV found)"
+  },
+  "deviceOffline": {
+    "message": "Saved TV (not found now)"
+  },
+  "refreshDevices": {
+    "message": "Refresh the list"
+  },
+  "sectionVideo": {
+    "message": "Video"
+  },
+  "codecsLabel": {
+    "message": "Codecs, in order of preference"
+  },
+  "codecsHint": {
+    "message": "The first codec in the list that the video offers is used. Uncheck codecs your TV cannot play."
+  },
+  "moveUp": {
+    "message": "Move $NAME$ up",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "moveDown": {
+    "message": "Move $NAME$ down",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "maxHeight": {
+    "message": "Maximum resolution"
+  },
+  "maxFps": {
+    "message": "Maximum frame rate"
+  },
+  "fps": {
+    "message": "$FPS$ fps",
+    "placeholders": {
+      "fps": {
+        "content": "$1"
+      }
+    }
+  },
+  "hdr": {
+    "message": "Allow HDR"
+  },
+  "hdrHint": {
+    "message": "Only if your TV shows HDR correctly, otherwise colors look washed out."
+  },
+  "sectionAudio": {
+    "message": "Audio"
+  },
+  "audioLabel": {
+    "message": "Audio codec"
+  },
+  "audio_aac": {
+    "message": "AAC (for old TVs)"
+  },
+  "audio_opus": {
+    "message": "Opus (best sound)"
+  },
+  "sectionSponsor": {
+    "message": "SponsorBlock"
+  },
+  "sponsorblock": {
+    "message": "Skip segments marked on SponsorBlock"
+  },
+  "sbCategories": {
+    "message": "Segments to skip"
+  },
+  "sectionHost": {
+    "message": "Host"
+  },
+  "idleMinutes": {
+    "message": "Stop the host after this many idle minutes"
+  },
+  "idleHint": {
+    "message": "0 means never: the host keeps running while Chrome is open."
+  },
+  "autoUpdate": {
+    "message": "Keep yt-dlp up to date"
+  },
+  "hostVersion": {
+    "message": "Host version $VERSION$",
+    "placeholders": {
+      "version": {
+        "content": "$1"
+      }
+    }
+  },
+  "sectionShortcuts": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutsHint": {
+    "message": "They work only in Chrome, and Chrome changes them only on its own page."
+  },
+  "shortcutNotSet": {
+    "message": "Not set"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "toast_playlist_failed": {
+    "message": "Could not get the rest of the playlist: $DETAIL$",
+    "placeholders": {
+      "detail": {
+        "content": "$1"
+      }
+    }
+  },
+  "withList": {
+    "message": "With the rest of the playlist / mix"
+  },
+  "withListLabel": {
+    "message": "Also queue the videos after this one, as this page lists them"
+  },
+  "openPanel": {
+    "message": "Open in the side panel"
+  },
+  "menuOpenPanel": {
+    "message": "Open the player in the side panel"
+  },
+  "cmdOpenPanel": {
+    "message": "Open the player in the side panel"
+  },
+  "closeSettings": {
+    "message": "Back to the player"
+  },
+  "tabHidden": {
+    "message": "Chrome shows the side panel a tab's address only after you use Telecue on that tab: right-click the page and pick Telecue."
+  },
+  "sectionPlayer": {
+    "message": "Player"
+  },
+  "toolbarLabel": {
+    "message": "The toolbar button opens"
+  },
+  "toolbar_popup": {
+    "message": "A popup"
+  },
+  "toolbar_panel": {
+    "message": "The side panel"
+  },
+  "toolbarHint": {
+    "message": "The side panel stays open next to the pages while you browse."
+  },
+  "globalKeys": {
+    "message": "Global shortcuts"
+  },
+  "globalKeysHint": {
+    "message": "They work in any program while Telecue runs. Click a shortcut and press the new keys; Backspace removes it."
+  },
+  "hotkey_toggle": {
+    "message": "Play or pause"
+  },
+  "hotkey_next": {
+    "message": "Next"
+  },
+  "hotkey_prev": {
+    "message": "Previous"
+  },
+  "hotkey_volume_up": {
+    "message": "Volume up"
+  },
+  "hotkey_volume_down": {
+    "message": "Volume down"
+  },
+  "hotkey_mute": {
+    "message": "Mute or unmute"
+  },
+  "pressKeys": {
+    "message": "Press the keys..."
+  },
+  "hotkeyTaken": {
+    "message": "Another program uses these keys"
+  },
+  "hotkeysUnsupported": {
+    "message": "Global shortcuts work only on Windows."
+  },
+  "mediaKeys": {
+    "message": "Use the keyboard's media keys too (play/pause, next, previous)"
+  },
+  "mediaKeysTaken": {
+    "message": "Another program (often a music player) holds the media keys."
+  },
+  "playerKeys": {
+    "message": "In the player"
+  },
+  "playerKeysHint": {
+    "message": "They work while the popup or the side panel has focus."
+  },
+  "keySeek": {
+    "message": "Back or forward 10 seconds"
+  },
+  "keyVolume": {
+    "message": "Volume"
+  },
+  "keyNextPrev": {
+    "message": "Next or previous"
+  },
+  "chromeKeys": {
+    "message": "Chrome shortcuts"
+  },
+  "changeInChrome": {
+    "message": "Change in Chrome"
+  },
+  "changeShortcut": {
+    "message": "Change the shortcut: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "clearShortcut": {
+    "message": "Remove the shortcut: $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "needModifier": {
+    "message": "$KEYS$ is not allowed: add Ctrl, Alt or Win (F13 to F24 work alone).",
+    "placeholders": {
+      "keys": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Telecue</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="options">
+    <section>
+      <h2 data-i18n="sectionTv"></h2>
+      <div class="row">
+        <label for="device" data-i18n="deviceLabel"></label>
+        <select id="device"></select>
+        <button id="refreshDevices" class="icon-button" type="button" data-icon="refresh" data-i18n-label="refreshDevices"></button>
+      </div>
+      <p id="hostNote" class="hint" hidden></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="sectionVideo"></h2>
+      <div class="field">
+        <span id="codecsLabel" class="label" data-i18n="codecsLabel"></span>
+        <ol id="codecs" class="codecs" aria-labelledby="codecsLabel"></ol>
+        <p class="hint" data-i18n="codecsHint"></p>
+      </div>
+      <div class="row">
+        <label for="maxHeight" data-i18n="maxHeight"></label>
+        <select id="maxHeight"></select>
+      </div>
+      <div class="row">
+        <label for="maxFps" data-i18n="maxFps"></label>
+        <select id="maxFps"></select>
+      </div>
+      <div class="check">
+        <input id="hdr" type="checkbox">
+        <label for="hdr" data-i18n="hdr"></label>
+      </div>
+      <p class="hint" data-i18n="hdrHint"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="sectionAudio"></h2>
+      <div class="row">
+        <label for="audio" data-i18n="audioLabel"></label>
+        <select id="audio"></select>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="sectionSponsor"></h2>
+      <div class="check">
+        <input id="sponsorblock" type="checkbox">
+        <label for="sponsorblock" data-i18n="sponsorblock"></label>
+      </div>
+      <fieldset id="sbCategories" class="categories">
+        <legend data-i18n="sbCategories"></legend>
+      </fieldset>
+    </section>
+
+    <section>
+      <h2 data-i18n="sectionHost"></h2>
+      <div class="row">
+        <label for="idleMinutes" data-i18n="idleMinutes"></label>
+        <input id="idleMinutes" type="number" min="0" max="1440" step="1" inputmode="numeric">
+      </div>
+      <p class="hint" data-i18n="idleHint"></p>
+      <div class="check">
+        <input id="autoUpdate" type="checkbox">
+        <label for="autoUpdate" data-i18n="autoUpdate"></label>
+      </div>
+      <p id="hostVersion" class="hint" hidden></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="sectionPlayer"></h2>
+      <div class="row">
+        <label for="toolbar" data-i18n="toolbarLabel"></label>
+        <select id="toolbar"></select>
+      </div>
+      <p class="hint" data-i18n="toolbarHint"></p>
+    </section>
+
+    <section>
+      <h2 data-i18n="sectionShortcuts"></h2>
+
+      <h3 data-i18n="globalKeys"></h3>
+      <p class="hint" data-i18n="globalKeysHint"></p>
+      <p id="hotkeysNote" class="hint warn" hidden></p>
+      <ul id="hotkeys" class="shortcuts hotkeys"></ul>
+      <div class="check">
+        <input id="mediaKeys" type="checkbox">
+        <label for="mediaKeys" data-i18n="mediaKeys"></label>
+      </div>
+      <p id="mediaKeysNote" class="hint warn" data-i18n="mediaKeysTaken" hidden></p>
+
+      <h3 data-i18n="playerKeys"></h3>
+      <p class="hint" data-i18n="playerKeysHint"></p>
+      <ul id="playerKeys" class="shortcuts"></ul>
+
+      <h3 data-i18n="chromeKeys"></h3>
+      <p class="hint" data-i18n="shortcutsHint"></p>
+      <ul id="shortcuts" class="shortcuts"></ul>
+      <button id="changeInChrome" class="text-button" type="button" data-i18n="changeInChrome"></button>
+    </section>
+  </main>
+
+  <div id="saved" class="saved" role="status" aria-live="polite"></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

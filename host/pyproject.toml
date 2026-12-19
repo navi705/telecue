@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telecue-host"
+version = "0.1.0"
+description = "Native messaging host for the Telecue Chrome extension: queue, yt-dlp resolution, LAN relay, Chromecast control"
+requires-python = ">=3.11"
+dependencies = [
+    "yt-dlp[default,curl-cffi]>=2026.12.12",
+    "PyChromecast>=14.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["telecue_host"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

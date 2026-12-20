@@ -112,6 +112,9 @@
   "stop": {
     "message": "Stop"
   },
+  "loop": {
+    "message": "Repeat this video"
+  },
   "mute": {
     "message": "Mute"
   },
@@ -120,6 +123,12 @@
   },
   "volume": {
     "message": "Volume"
+  },
+  "volumeDown": {
+    "message": "Volume down 2%"
+  },
+  "volumeUp": {
+    "message": "Volume up 2%"
   },
   "thisTab": {
     "message": "This tab:"

@@ -53,6 +53,7 @@ def demo_state():
     return {"type": "state", "device": TV, "conn": "CONNECTED", "devices": DEVICES,
             "player": {"state": "PLAYING", "pos": 151.0, "at": None, "dur": MOVIES[CUR][2], "rate": 1.0,
                        "item": CUR + 1, "external": False},
+            "loop": False,
             "volume": {"level": 0.35, "muted": False},
             "queue": {"cur": CUR, "items": items},
             "hotkeys": {"supported": True, "taken": []}}
@@ -83,7 +84,7 @@ STUB = r"""
   const port = (name) => {
     const listeners = [];
     const push = (message) => setTimeout(() => listeners.forEach((fn) => fn(message)), 0);
-    push({ type: "status", status: "ready", error: null, version: "0.1.0" });
+    push({ type: "status", status: "ready", error: null, version: "0.2.0" });
     if (state) push({ type: "state", state });
     if (name === "popup") push({ type: "toasts", toasts: DEMO.toasts });
     return {
@@ -98,7 +99,7 @@ STUB = r"""
   const listeners = () => ({ addListener() {}, removeListener() {} });
   window.chrome = {
     i18n: { getMessage, getUILanguage: () => LANG },
-    runtime: { connect: ({ name }) => port(name), openOptionsPage() {}, id: "demo", getManifest: () => ({ version: "0.1.0" }) },
+    runtime: { connect: ({ name }) => port(name), openOptionsPage() {}, id: "demo", getManifest: () => ({ version: "0.2.0" }) },
     storage: { local: { get: async () => ({ settings: DEMO.settings }), set: async () => {} }, onChanged: listeners() },
     tabs: { query: async () => [DEMO.tab], create() {}, onActivated: listeners(), onUpdated: listeners() },
     commands: { getAll: async () => DEMO.commands },

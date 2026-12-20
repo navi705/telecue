@@ -121,6 +121,20 @@ input {
   animation: spin 1s linear infinite;
 }
 
+.icon-button.toggle[aria-pressed="true"] {
+  background: var(--current);
+  color: var(--accent);
+}
+
+.icon-button.step {
+  width: 22px;
+}
+
+.icon-button.step .icon {
+  width: 16px;
+  height: 16px;
+}
+
 .text-button {
   padding: 3px 10px;
   border: 1px solid var(--line);
@@ -340,7 +354,7 @@ input[type="range"] {
 }
 
 .volume {
-  width: 80px;
+  width: 56px;
 }
 
 .volume-value {

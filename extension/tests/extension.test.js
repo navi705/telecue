@@ -59,7 +59,7 @@ function usedKeys() {
 
 test("manifest basics", () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, "0.1.0");
+  assert.equal(manifest.version, "0.2.0");
   assert.equal(manifest.default_locale, "en");
   assert.equal(manifest.background.type, "module");
   assert.deepEqual([...manifest.permissions].sort(), ["activeTab", "contextMenus", "nativeMessaging", "scripting", "sidePanel", "storage"]);

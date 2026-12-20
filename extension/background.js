@@ -27,7 +27,7 @@ const MENU_PANEL = "open-panel";
 // Commands pages may send through to the host. "hello" and "settings" belong to this worker.
 const HOST_COMMANDS = new Set([
   "state", "devices", "enqueue", "play", "pause", "toggle", "stop", "next", "prev", "seek",
-  "jump", "remove", "move", "clear", "volume", "mute", "quality",
+  "jump", "remove", "move", "clear", "volume", "mute", "quality", "loop",
 ]);
 
 const MAX_TOASTS = 5;

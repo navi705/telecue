@@ -223,6 +223,7 @@ class Player:
 
         self.items = []
         self.cur = -1
+        self.loop = False           # play the current item again when it ends
         self.want = None
         self.loaded = None
         self.external = False
@@ -398,7 +399,7 @@ class Player:
         dev = {"uuid": self.device.uuid, "name": self.device.name} if self.device else None
         return {"type": "state", "device": dev, "conn": self.conn, "devices": self.device_list,
                 "player": player, "volume": self.volume, "queue": {"cur": self.cur, "items": items},
-                "hotkeys": self.hotkey_status}
+                "loop": self.loop, "hotkeys": self.hotkey_status}
 
     # ---- commands from the extension ------------------------------------------------------------
 
@@ -640,6 +641,12 @@ class Player:
         if self.device:
             self.device.set_muted(bool(msg.get("muted")))
             self.volume = {**self.volume, "muted": bool(msg.get("muted"))}
+
+    def cmd_loop(self, msg):
+        self.loop = bool(msg.get("on"))
+        if not self.loop and self.loaded is not None:
+            self._drop_prepared(self.loaded.item_id)  # it was warmed to play again
+        self._schedule_prep_next()
 
     def cmd_quality(self, msg):
         item = self._item(msg.get("item"))
@@ -1063,18 +1070,26 @@ class Player:
             del self.items[:extra]
             self.cur -= extra
 
+    def _next_item(self):
+        """What plays when the current item ends: the same one again in a loop. None at the end."""
+        if self.loop and self.loaded is not None:
+            item = self._item(self.loaded.item_id)
+            if item is not None:
+                return item
+        return self.items[self.cur + 1] if 0 <= self.cur + 1 < len(self.items) else None
+
     def _is_next(self, item):
-        return 0 <= self.cur + 1 < len(self.items) and self.items[self.cur + 1] is item
+        return self._next_item() is item
 
     def _schedule_prep_next(self):
         """Resolve and warm the next item about a minute before the current one ends."""
         L, snap = self.loaded, self.media
         if L is None or not L.started or snap is None or snap.content_id != L.content_id:
             return
-        if not 0 <= self.cur + 1 < len(self.items):
+        nxt = self._next_item()
+        if nxt is None:
             self._cancel("prep_next")
             return
-        nxt = self.items[self.cur + 1]
         if nxt.id in self._prepared or nxt.id in self._preparing:
             return
         dur = snap.duration or (self._item(L.item_id) or nxt).duration
@@ -1086,10 +1101,8 @@ class Player:
             self._timer("prep_next", max(delay, 5))
 
     def _on_timer_prep_next(self, _):
-        if not 0 <= self.cur + 1 < len(self.items):
-            return
-        nxt = self.items[self.cur + 1]
-        if nxt.error:
+        nxt = self._next_item()
+        if nxt is None or nxt.error:
             return
         if nxt.media and nxt.media.fresh:
             if self.proxy.ip is not None:
@@ -1250,7 +1263,12 @@ class Player:
             self.loaded = None
             self._cancel("sb")
             self._cancel("load_timeout")
-            self._advance()
+            if self.want is not None:
+                return  # the user already picked what plays now
+            if self.loop and L.started and item is not None:
+                self._play_index(self._index(item.id), auto=True, position=0.0)
+            else:
+                self._advance()
         elif reason == "ERROR":
             self._tv_failed(L, self._recent_error("playback error"))
         elif reason == "CANCELLED":

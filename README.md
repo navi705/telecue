@@ -18,7 +18,7 @@ I built it because I wanted the TV to work like a playlist I control from the PC
 - **Quality you pick.** Choose the codec order (AV1, VP9, H.264), the maximum resolution and frame rate, and HDR on or off. You can also switch quality for the current video from the popup.
 - **Good audio.** Opus by default, with AAC as a fallback for TVs that need it.
 - **SponsorBlock.** Skips sponsor segments, self-promotion and "like and subscribe" reminders. You choose the categories.
-- **Player in the popup or the side panel.** Play, pause, seek, previous, next, stop, volume in percent, and the queue with history. Drag to reorder. The side panel stays open next to the pages while you browse, and the settings open right inside the player.
+- **Player in the popup or the side panel.** Play, pause, seek, previous, next, stop, repeat the current video, volume in percent with 2% steps, and the queue with history. Drag to reorder. The side panel stays open next to the pages while you browse, and the settings open right inside the player.
 - **Finds the TV by itself.** No IP address to type in, so it keeps working when your router gives the TV a new address.
 - **Keyboard shortcuts.** Global shortcuts work in any program (Windows): Alt+Shift+P to play or pause and Alt+Shift+N for the next video by default, plus previous, volume and mute, and the keyboard's media keys if you want them. You set them in Telecue's own settings by pressing the keys. In the player, Space pauses, the arrows seek and change the volume. Alt+Shift+A adds the current tab to the end of the queue.
 - **English and Russian** interface.

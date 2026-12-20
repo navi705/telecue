@@ -381,6 +381,73 @@ def test_next_item_prepared_before_end(h):
     assert h.resolved.count("https://youtu.be/b") == 1
 
 
+def test_loop_plays_the_same_item_again(h):
+    h.cmd("enqueue", url="https://youtu.be/a?t=30", where="end")
+    h.cmd("enqueue", url="https://youtu.be/b", where="end")
+    assert h.state()["loop"] is False
+    h.cmd("loop", on=True)
+    assert h.state()["loop"] is True
+    first = h.p.items[0]
+    h.tv("PLAYING", 150)  # 50 s left: the same item is warmed, not the one after it
+    h.p._fire_timers(time.monotonic() + 10)
+    h.p.drain()
+    assert list(h.p._prepared) == [first.id]
+    for _ in range(3):
+        h.tv("IDLE", 200, "FINISHED")
+        assert h.p.loaded.item_id == first.id and h.p.cur == 0
+        assert h.last_load()[3] == 0  # from the start, not from ?t=30 or where it ended
+        h.tv("PLAYING", 1)
+    assert h.resolved.count("https://youtu.be/a?t=30") == 1
+    h.cmd("loop", on=False)
+    h.tv("IDLE", 200, "FINISHED")
+    assert h.p.cur == 1
+
+
+def test_loop_off_drops_the_warmed_repeat(h):
+    h.cmd("enqueue", url="https://youtu.be/a", where="end")
+    h.cmd("loop", on=True)
+    h.tv("PLAYING", 150)
+    h.p._fire_timers(time.monotonic() + 10)
+    h.p.drain()
+    assert h.p._prepared
+    h.cmd("loop", on=False)
+    assert not h.p._prepared
+    h.tv("IDLE", 200, "FINISHED")
+    assert h.p.loaded is None and h.p.want is None
+
+
+def test_next_leaves_a_looped_item(h):
+    h.cmd("enqueue", url="https://youtu.be/a", where="end")
+    h.cmd("enqueue", url="https://youtu.be/b", where="end")
+    h.cmd("loop", on=True)
+    h.tv("PLAYING", 5)
+    h.cmd("next")
+    assert h.p.cur == 1
+    h.tv("PLAYING", 5)
+    h.tv("IDLE", 200, "FINISHED")
+    assert h.p.cur == 1  # the loop now holds the new item
+
+
+def test_a_looped_item_that_fails_does_not_repeat(h):
+    h.cmd("enqueue", url="https://youtu.be/a", where="end")
+    h.cmd("enqueue", url="https://youtu.be/b", where="end")
+    h.cmd("loop", on=True)
+    h.tv("PLAYING", 5)
+    h.tv("IDLE", 5, "ERROR")
+    assert h.p.cur == 1
+
+
+def test_an_item_picked_before_the_end_is_not_skipped(h):
+    for n in "abc":
+        h.cmd("enqueue", url=f"https://youtu.be/{n}", where="end")
+    h.tv("PLAYING", 198)
+    h.p._resolving.add(h.p.items[1].id)  # the next one takes a while to resolve
+    h.p.items[1].media = None
+    h.cmd("next")
+    h.tv("IDLE", 200, "FINISHED")  # the old one ends meanwhile
+    assert h.p.cur == 1 and h.p.want.item_id == h.p.items[1].id
+
+
 def test_quality_override_reloads_at_position(h):
     h.cmd("enqueue", url="https://youtu.be/a", where="end")
     h.tv("PLAYING", 42)

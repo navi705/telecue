@@ -112,6 +112,9 @@
   "stop": {
     "message": "Стоп"
   },
+  "loop": {
+    "message": "Повторять это видео"
+  },
   "mute": {
     "message": "Выключить звук"
   },
@@ -120,6 +123,12 @@
   },
   "volume": {
     "message": "Громкость"
+  },
+  "volumeDown": {
+    "message": "Тише на 2%"
+  },
+  "volumeUp": {
+    "message": "Громче на 2%"
   },
   "thisTab": {
     "message": "Эта вкладка:"

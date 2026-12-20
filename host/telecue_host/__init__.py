@@ -5,4 +5,4 @@ import os
 # sys.path, %APPDATA%). The host never uses plugins, so it loads none. Set before yt_dlp is imported.
 os.environ["YTDLP_NO_PLUGINS"] = "1"
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

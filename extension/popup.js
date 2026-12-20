@@ -15,6 +15,8 @@ import { youtubeList } from "./lib/youtube.js";
 
 const INFO_TOAST_MS = 6000;
 const MAX_TOASTS = 5;
+const VOLUME_CLICK = 2; // percent per press of the - and + buttons
+const VOLUME_SETTLE = 800; // ms after a change during which the TV may still report older levels
 const VOLUME_INTERVAL = 200; // ms between volume commands while dragging (about 5 per second)
 const TICK_MS = 250;
 const SEEK_WAIT = 300; // ms without another seek key before the seek is sent
@@ -52,6 +54,9 @@ const els = {
   nextButton: $("nextButton"),
   stopButton: $("stopButton"),
   muteButton: $("muteButton"),
+  loopButton: $("loopButton"),
+  volumeDown: $("volumeDown"),
+  volumeUp: $("volumeUp"),
   volume: $("volume"),
   volumeValue: $("volumeValue"),
   addButtons: [...document.querySelectorAll("[data-where]")],
@@ -88,6 +93,7 @@ let seeking = false; // the user holds the seek bar
 let volumeHeld = false; // the user holds the volume slider
 let volumeTimer = null;
 let volumeSentAt = 0;
+let volumeSetAt = 0;
 let ticker = null;
 let drag = null; // {id, from} while an item is dragged
 let queueKey = "";
@@ -304,6 +310,8 @@ function renderNow() {
   els.stopButton.disabled = nothing;
   els.prevButton.disabled = nothing;
   els.nextButton.disabled = cur + 1 >= items.length;
+  els.loopButton.disabled = nothing;
+  els.loopButton.setAttribute("aria-pressed", String(Boolean(state.loop)));
 
   const dur = Number.isFinite(player.dur) && player.dur > 0 ? player.dur : null;
   els.seek.max = dur ? String(Math.ceil(dur)) : "0";
@@ -315,7 +323,9 @@ function renderNow() {
   const known = Number.isFinite(volume.level);
   els.volume.disabled = !known;
   els.muteButton.disabled = !known;
-  if (!volumeHeld) els.volume.value = String(Math.round((known ? volume.level : 0) * 100));
+  els.volumeDown.disabled = !known;
+  els.volumeUp.disabled = !known;
+  if (!volumeHeld && Date.now() - volumeSetAt > VOLUME_SETTLE) els.volume.value = String(Math.round((known ? volume.level : 0) * 100));
   showVolumeValue(known, volume.muted);
   setIcon(els.muteButton, volume.muted ? "muted" : "volume");
   setLabel(els.muteButton, volume.muted ? "unmute" : "mute");
@@ -565,6 +575,15 @@ function volumeSoon() {
   else volumeTimer ??= setTimeout(sendVolume, wait);
 }
 
+/** Change the volume by some percent (a button or a key). */
+function nudgeVolume(percent) {
+  if (els.volume.disabled) return;
+  els.volume.value = String(Math.min(100, Math.max(0, Number(els.volume.value) + percent)));
+  volumeSetAt = Date.now();
+  showVolumeValue();
+  volumeSoon();
+}
+
 function seekBy(seconds) {
   if (els.seek.disabled || !state?.player) return;
   const from = seekTo ?? currentPosition(state.player);
@@ -587,11 +606,8 @@ function onPlayerKey(key) {
     if (!els[KEY_BUTTONS[key.cmd]].disabled) els[KEY_BUTTONS[key.cmd]].click();
   } else if (key.seek) {
     seekBy(key.seek);
-  } else if (key.volume && !els.volume.disabled) {
-    const level = Math.min(100, Math.max(0, Number(els.volume.value) + Math.round(key.volume * 100)));
-    els.volume.value = String(level);
-    showVolumeValue();
-    volumeSoon();
+  } else if (key.volume) {
+    nudgeVolume(Math.round(key.volume * 100));
   }
 }
 
@@ -664,6 +680,9 @@ function bindControls() {
   els.playButton.addEventListener("click", () => command("toggle"));
   els.nextButton.addEventListener("click", () => command("next"));
   els.stopButton.addEventListener("click", () => command("stop"));
+  els.loopButton.addEventListener("click", () => command("loop", { on: !state?.loop }));
+  els.volumeDown.addEventListener("click", () => nudgeVolume(-VOLUME_CLICK));
+  els.volumeUp.addEventListener("click", () => nudgeVolume(VOLUME_CLICK));
   els.muteButton.addEventListener("click", () => command("mute", { muted: !state?.volume?.muted }));
 
   // Seek only when the user lets go; the bar keeps moving locally in between.

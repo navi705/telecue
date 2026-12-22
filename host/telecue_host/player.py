@@ -26,7 +26,7 @@ from .devices import DEFAULT_MEDIA_RECEIVER, CastDevice
 from .formats import Prefs
 from . import __version__
 from .proxy import lan_ip_for
-from .resolver import ALT_KINDS, UNSUPPORTED, YOUTUBE_ID, is_mix, list_id
+from .resolver import ALT_KINDS, SIGN_IN, SIGN_IN_FAILED, UNSUPPORTED, YOUTUBE_ID, is_mix, list_id
 from .settings import CODECS, Settings
 
 log = logging.getLogger(__name__)
@@ -204,7 +204,7 @@ class Loaded:
 class Player:
     def __init__(self, send, devices, proxy, fetcher, resolve_fn, prepare_fn, fresh_fn=None,
                  sponsor_fn=None, device_factory=CastDevice, pool=None, settings=None, on_quit=None,
-                 more_fn=None, hotkeys=None):
+                 more_fn=None, hotkeys=None, account=None):
         self.send = send
         self.devices = devices
         self.proxy = proxy
@@ -218,6 +218,7 @@ class Player:
         self.pool = pool or ThreadPoolExecutor(4, thread_name_prefix="work")
         self.settings = settings or Settings()
         self.on_quit = on_quit
+        self.account = account      # account.Account: passes on the cookies it asked for
         self.hotkeys = hotkeys      # hotkeys.Hotkeys: gets the keys from the settings
         self.hotkey_status = {"supported": bool(hotkeys and hotkeys.supported), "taken": []}
 
@@ -815,6 +816,11 @@ class Player:
         self._add_more(anchor.id, new, anchor.source)
         return {"added": len(new)}
 
+    def cmd_cookies_found(self, msg):
+        """The extension's answer to cookies_wanted: {rid, cookies} (cookies null when there are none)."""
+        if self.account is not None:
+            self.account.answer(msg.get("rid"), msg.get("cookies"))
+
     def _page_gave_up(self, anchor):
         """Fetch the rest without the page (anonymous: not the user's own mix, but it goes on)."""
         self._more_busy = False
@@ -920,7 +926,8 @@ class Player:
         wanted = self.want is not None and self.want.item_id == item_id
         if err:
             item.error = err
-            self._toast("resolve_failed", detail=err, title=item.title or item.url, item=item.id,
+            code = {SIGN_IN: "sign_in", SIGN_IN_FAILED: "sign_in_failed"}.get(err, "resolve_failed")
+            self._toast(code, detail=err, title=item.title or item.url, item=item.id,
                         no_video=err == UNSUPPORTED)
             if wanted:
                 auto = self.want.auto

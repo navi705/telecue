@@ -4,8 +4,8 @@ import time
 from dataclasses import dataclass, field
 
 from . import dash, hls, mediaparse
-from .fetch import (CHUNK, DEMAND, MAX_WINDOW, Connections, Stream, UpstreamError, crosses_into_lan,
-                    get_range, open_upstream, read_capped)
+from .fetch import (CHUNK, DEMAND, MAX_WINDOW, Connections, NoRanges, Stream, UpstreamError,
+                    crosses_into_lan, get_range, open_upstream, read_capped)
 from .formats import Plan
 from .proxy import Session
 
@@ -87,6 +87,21 @@ def prepare_progressive(item_id, key, media, plan, fetcher, refresh, allow_direc
     return Prepared(item_id, key, plan, st.mime, session=session, path="/f/p")
 
 
+def _segment_head(conns, url, headers, size=188):
+    """The first bytes of an HLS segment. A server that ignores Range (YouTube's do) sends the whole
+    segment: its start is read and the connection given up."""
+    try:
+        return get_range(conns, url, headers, 0, size - 1)[0]
+    except NoRanges:
+        r, _ = open_upstream(conns, url, headers)
+        try:
+            if r.status != 200:
+                raise UpstreamError(f"upstream HTTP {r.status}", r.status)
+            return r.read(size)
+        finally:
+            conns.drop(*r.conn_key)
+
+
 def prepare_hls(item_id, key, media, plan, max_height):
     f = plan.single
     session = Session("hls")
@@ -107,7 +122,7 @@ def prepare_hls(item_id, key, media, plan, max_height):
         seg, has_map = hls.first_segment(text, final)
         if seg and crosses_into_lan(final, seg):
             raise UpstreamError("playlist points to a local address")
-        head = b"" if has_map or not seg else get_range(conns, seg, session.headers, 0, 187)[0]
+        head = b"" if has_map or not seg else _segment_head(conns, seg, session.headers)
         extra = hls.segment_hints(head, has_map)
     except Exception as e:  # noqa: BLE001 - the receiver may still cope without hints
         log.info("could not sniff HLS segment format: %s", e)

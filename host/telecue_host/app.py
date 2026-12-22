@@ -32,6 +32,7 @@ def main(argv=None):
     threading.Thread(target=_warm_up, name="warm-up", daemon=True).start()
 
     from . import media, resolver, sponsorblock
+    from .account import Account
     from .devices import DeviceManager
     from .fetch import Fetcher
     from .hotkeys import Hotkeys
@@ -49,10 +50,11 @@ def main(argv=None):
     # Both run in the hotkey thread: hand them to the player's own thread.
     hotkeys = Hotkeys(on_press=lambda action: player.post("hotkey", action),
                       on_status=lambda status: player.post("hotkey_status", status))
+    account = resolver.account = Account(channel.send, lambda: player.settings.youtube_login)
     player = Player(channel.send, devices, proxy, fetcher, resolve_fn=resolver.resolve_page,
                     prepare_fn=media.prepare, fresh_fn=resolver.fresh_format,
                     sponsor_fn=sponsorblock.segments, more_fn=resolver.playlist_after,
-                    hotkeys=hotkeys)
+                    hotkeys=hotkeys, account=account)
     hotkeys.start()  # registers nothing until the extension's hello brings the settings
 
     def read_loop():

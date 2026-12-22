@@ -67,7 +67,9 @@ test("manifest basics", () => {
   assert.deepEqual(manifest.host_permissions, ["https://www.youtube.com/*"]);
   // Asked for one site at a time, when a page plays its video in a player from another site
   assert.deepEqual(manifest.optional_host_permissions, ["*://*/*"]);
-  for (const key of ["optional_permissions", "content_scripts",
+  // Asked for when the user turns on "Use my YouTube sign-in"
+  assert.deepEqual(manifest.optional_permissions, ["cookies"]);
+  for (const key of ["content_scripts",
     "web_accessible_resources", "externally_connectable"]) {
     assert.equal(manifest[key], undefined, key);
   }

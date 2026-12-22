@@ -33,6 +33,7 @@
   },
   "permissions": ["nativeMessaging", "contextMenus", "storage", "activeTab", "scripting", "sidePanel"],
   "host_permissions": ["https://www.youtube.com/*"],
+  "optional_permissions": ["cookies"],
   "optional_host_permissions": ["*://*/*"],
   "commands": {
     "_execute_action": {

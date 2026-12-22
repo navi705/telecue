@@ -213,6 +213,22 @@
       }
     }
   },
+  "toast_sign_in": {
+    "message": "YouTube asks to sign in for \"$TITLE$\". Turn on \"Use my YouTube sign-in\" in the Telecue settings, or try again later.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_sign_in_failed": {
+    "message": "YouTube did not accept the sign-in for \"$TITLE$\". Open youtube.com in this Chrome, check that you are signed in, then try again.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
   "toast_added_playlist": {
     "message": "Added $COUNT$ from the playlist \"$TITLE$\"",
     "placeholders": {
@@ -431,6 +447,15 @@
   },
   "sbCategories": {
     "message": "Segments to skip"
+  },
+  "sectionYoutube": {
+    "message": "YouTube"
+  },
+  "youtubeLogin": {
+    "message": "Use my YouTube sign-in when YouTube asks for one"
+  },
+  "youtubeLoginHint": {
+    "message": "For \"confirm you're not a bot\" and videos for signed-in viewers. Telecue takes the YouTube cookies from Chrome only then, keeps them in memory for that one video and sends them to youtube.com only. YouTube may limit an account used this way, so leave it off unless you need it."
   },
   "sectionHost": {
     "message": "Host"

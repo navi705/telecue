@@ -90,10 +90,11 @@ For each video the host asks yt-dlp for the separate video and audio streams, pi
 
 ## Privacy and security
 
-- No accounts, no servers of mine, no analytics. The only outside requests are to the video site, to SponsorBlock (only the first 4 characters of a hash of the video ID, never the ID itself) and to PyPI when yt-dlp updates itself.
+- No Telecue account, no servers of mine, no analytics. The only outside requests are to the video site, to SponsorBlock (only the first 4 characters of a hash of the video ID, never the ID itself) and to PyPI when yt-dlp updates itself.
 - The relay listens on your LAN address on a random port. It answers only the TV's IP, and only for links that carry a random token for the current video.
 - At install the extension asks for access to youtube.com only. It reads the playlist panel of a YouTube tab only when you add that same playlist.
 - On other sites it reads only the tab you used Telecue on, and only the addresses of its videos, the stream playlists it loaded and the frames it embeds. A frame from another site is read only after Chrome has asked you about that site and you said yes. You can take that back on the extension's details page in `chrome://extensions`.
+- "Use my YouTube sign-in" is off by default. When you turn it on, Chrome asks you for access to cookies. The host then asks the extension for your YouTube cookies only when YouTube refuses a video without a sign-in, keeps them in memory for that lookup and sends them to youtube.com only. They are not written to disk or to the log, and the TV never gets them. YouTube can limit accounts used by tools like yt-dlp, so leave it off if you do not need it.
 - Logs stay in `%LOCALAPPDATA%\Telecue\logs`, and stream addresses are masked there, because YouTube puts your public IP into them.
 - yt-dlp updates come from PyPI as wheels only (no build scripts run), and yt-dlp plugins are switched off, so a file dropped into a plugin folder is not loaded.
 - Cast itself has no pairing or passwords. Anything on your network that answers as a Cast device can show up in the list, and if you pick it, it gets the video titles and stream links. Use Telecue on a home network you trust, not on public Wi-Fi.
@@ -125,6 +126,12 @@ Yes, with SponsorBlock. Pick the categories in the settings.
 
 **Does it work in Edge, Brave or Firefox?**
 Only Chrome for now. Edge and Brave look for helper programs in other places, so they will not find the host without changes to the installer. Firefox is not supported.
+
+**YouTube says "Sign in to confirm you're not a bot". What now?**
+
+YouTube does this to an internet address it finds suspicious, often a VPN, or after many videos in a row. It usually passes by itself. If you use a VPN, try without it.
+
+Until it passes, Telecue plays YouTube videos the way YouTube's embedded player on other sites does. That needs no sign-in, but the picture is 1080p H.264 at most, and a video whose owner forbids embedding may play in 360p only, or not at all. Every half hour Telecue tries the usual way again, so 4K comes back by itself. If a video still asks for a sign-in, turn on "Use my YouTube sign-in" in the settings: Telecue uses it only when nothing else worked.
 
 ## Development
 

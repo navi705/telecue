@@ -3,6 +3,8 @@
 // Message key "toast_<code>" and the params it takes, in placeholder order ($1, $2, ...).
 export const TOAST_PARAMS = {
   resolve_failed: ["title", "detail"],
+  sign_in: ["title"],
+  sign_in_failed: ["title"],
   added_playlist: ["count", "title"],
   playlist_failed: ["detail"],
   nothing_castable: ["title"],

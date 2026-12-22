@@ -18,6 +18,7 @@ class Settings:
     sponsorblock: bool = True
     sb_categories: list = field(default_factory=lambda: ["sponsor", "selfpromo", "interaction"])
     idle_minutes: int = 15             # quit the host after this long with nothing to do (0 = never)
+    youtube_login: bool = False        # use the YouTube sign-in from Chrome when YouTube asks for one
     auto_update: bool = True           # keep yt-dlp current (sites change, old versions break)
     hotkeys: dict = field(default_factory=lambda: dict(DEFAULT_HOTKEYS))  # action -> "Alt+Shift+P", "" = none
     media_keys: bool = False           # the keyboard's play/pause, next and previous keys too
@@ -51,7 +52,7 @@ class Settings:
                 if not isinstance(value, dict):
                     continue
                 value = _checked_hotkeys(value, self.hotkeys)
-            elif f.name in ("hdr", "sponsorblock", "auto_update", "media_keys"):
+            elif f.name in ("hdr", "sponsorblock", "youtube_login", "auto_update", "media_keys"):
                 if not isinstance(value, bool):
                     continue
             setattr(self, f.name, value)

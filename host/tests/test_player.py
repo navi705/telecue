@@ -2,9 +2,11 @@
 import itertools
 import json
 import time
+from types import SimpleNamespace
 
 import pytest
 
+from telecue_host import resolver
 from telecue_host.devices import MediaSnapshot
 from telecue_host.media import Prepared
 from telecue_host.player import CommandError, Item, Player, public_https, start_time_of
@@ -320,6 +322,24 @@ def test_a_failed_page_names_its_item_in_the_toast():
     toast = next(m for m in h.sent if m.get("type") == "toast")
     assert toast["code"] == "resolve_failed" and toast["params"]["item"] == r["item"]
     assert toast["params"]["no_video"] is False  # yt-dlp found the page but failed for its own reason
+
+
+@pytest.mark.parametrize("error, code", [
+    (resolver.SIGN_IN, "sign_in"), (resolver.SIGN_IN_FAILED, "sign_in_failed"), ("no video", "resolve_failed")])
+def test_a_needed_sign_in_gets_its_own_toast(error, code):
+    def resolve(url, referer):
+        raise resolver.ResolveError(error)
+
+    h = Harness(resolve)
+    h.cmd("enqueue", url="https://youtu.be/a", where="end")
+    assert next(m for m in h.sent if m.get("type") == "toast")["code"] == code
+
+
+def test_found_cookies_reach_the_lookup_that_asked(h):
+    got = []
+    h.p.account = SimpleNamespace(answer=lambda *a: got.append(a))
+    assert h.cmd("cookies_found", rid=3, cookies=[{"name": "n"}])["ok"]
+    assert got == [(3, [{"name": "n"}])]
 
 
 def test_playlist_expands(h):

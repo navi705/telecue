@@ -213,6 +213,22 @@
       }
     }
   },
+  "toast_sign_in": {
+    "message": "YouTube просит войти в аккаунт для «$TITLE$». Включите «Использовать мой вход в YouTube» в настройках Telecue или попробуйте позже.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
+  "toast_sign_in_failed": {
+    "message": "YouTube не принял вход для «$TITLE$». Откройте youtube.com в этом Chrome, проверьте, что вы вошли, и попробуйте снова.",
+    "placeholders": {
+      "title": {
+        "content": "$1"
+      }
+    }
+  },
   "toast_added_playlist": {
     "message": "Добавлено из плейлиста «$TITLE$»: $COUNT$",
     "placeholders": {
@@ -431,6 +447,15 @@
   },
   "sbCategories": {
     "message": "Что пропускать"
+  },
+  "sectionYoutube": {
+    "message": "YouTube"
+  },
+  "youtubeLogin": {
+    "message": "Использовать мой вход в YouTube, когда YouTube его требует"
+  },
+  "youtubeLoginHint": {
+    "message": "Для сообщения «подтвердите, что вы не бот» и видео только для вошедших. Telecue берёт cookie YouTube из Chrome только в этот момент, держит их в памяти ради одного видео и отправляет только на youtube.com. YouTube может ограничить такой аккаунт, поэтому не включайте без нужды."
   },
   "sectionHost": {
     "message": "Хост"

@@ -6,6 +6,7 @@ import time
 import urllib.parse
 from dataclasses import dataclass, field
 
+from .account import fill as fill_cookies
 from .fetch import crosses_into_lan
 from .media import wait_available
 
@@ -15,6 +16,16 @@ YOUTUBE_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 _ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 _REPORT = re.compile(r"[;.]?\s*please report this issue on .*", re.I | re.S)
 UNSUPPORTED = "no video found on this page (the site is not supported)"
+SIGN_IN = "YouTube wants a signed-in viewer for this video"
+SIGN_IN_FAILED = "YouTube did not accept the sign-in from Chrome"
+_SIGN_IN = re.compile(r"\bsign in\b", re.I)
+SIGNED_IN_FOR = 30 * 60  # s to go on with the sign-in after YouTube took this PC for a bot
+EMBEDDED_FOR = 30 * 60   # s to go on with the embedded player after that
+# What YouTube still plays without a sign-in for a PC it took for a bot: its player for other sites
+# (HLS, 1080p at most) and, for a video that may not be embedded, YouTube Music (one 360p file).
+# In this order: both list that 360p file, and only the link from YouTube Music always works.
+EMBEDDED = ("web_music", "web_embedded")
+_EXPIRE = re.compile(r"(?:[?&]expire=|/expire/)(\d+)(?=[&/#]|$)")
 ALT_KINDS = ("media", "player")
 ALTS_DEADLINE = 45.0  # seconds for all the other links of one page together
 
@@ -38,7 +49,10 @@ class _YtdlLog:
         log.warning("yt-dlp: %s", _ANSI.sub("", msg))
 
 
-def _opts(referer=None, skip_hls=True):
+def _opts(referer=None, skip_hls=True, embedded=False):
+    youtube = {"skip": ["translated_subs"] + (["hls"] if skip_hls and not embedded else [])}
+    if embedded:
+        youtube["player_client"] = list(EMBEDDED)
     opts = {
         "quiet": True,
         "no_warnings": True,
@@ -50,7 +64,7 @@ def _opts(referer=None, skip_hls=True):
         "logger": _YtdlLog(),
         "color": {"stdout": "never", "stderr": "never"},
         "js_runtimes": {"deno": {}, "node": {}},
-        "extractor_args": {"youtube": {"skip": ["translated_subs"] + (["hls"] if skip_hls else [])}},
+        "extractor_args": {"youtube": youtube},
     }
     if referer:
         opts["http_headers"] = {"Referer": referer}
@@ -60,14 +74,15 @@ def _opts(referer=None, skip_hls=True):
 _local = threading.local()
 
 
-def _ydl(referer=None, skip_hls=True):
+def _ydl(referer=None, skip_hls=True, embedded=False):
     import yt_dlp  # imported on first use: keeps host startup fast
 
-    if referer or not skip_hls:
-        return yt_dlp.YoutubeDL(_opts(referer, skip_hls))
-    if not hasattr(_local, "ydl"):
-        _local.ydl = yt_dlp.YoutubeDL(_opts())
-    return _local.ydl
+    if referer or not (skip_hls or embedded):
+        return yt_dlp.YoutubeDL(_opts(referer, skip_hls, embedded))
+    name = "embedded" if embedded else "ydl"
+    if not hasattr(_local, name):
+        setattr(_local, name, yt_dlp.YoutubeDL(_opts(embedded=embedded)))
+    return getattr(_local, name)
 
 
 def _clean_error(e):
@@ -88,14 +103,12 @@ def site_of(url):
 
 
 def _expiry(info):
-    """When the signed media URLs stop working (googlevideo puts it in ?expire=)."""
+    """When the signed media URLs stop working (googlevideo puts it in ?expire=, and in /expire/ in
+    the address of an HLS playlist)."""
     for f in info.get("formats") or [info]:
-        q = urllib.parse.parse_qs(urllib.parse.urlsplit(f.get("url") or "").query)
-        if "expire" in q:
-            try:
-                return float(q["expire"][0])
-            except ValueError:
-                pass
+        m = _EXPIRE.search(f.get("url") or "")
+        if m:
+            return float(m.group(1))
     return time.time() + 20 * 60  # unknown: assume short-lived
 
 
@@ -162,27 +175,106 @@ def _media(info, url):
     )
 
 
-def resolve(url, referer=None):
-    """Return Media. For a playlist, Media.entries holds the (not yet resolved) items."""
+account = None           # account.Account: the user's YouTube sign-in, when they allow it (set by app.py)
+_embedded_until = 0.0    # until then YouTube links go to the embedded player at once
+_signed_in_until = 0.0   # until then YouTube links skip the try without the sign-in
+
+
+def _extract(url, referer, cookies=None, embedded=False):
+    """(info, ydl) from yt-dlp: signed in to YouTube when there are cookies, or as YouTube's
+    embedded player (see EMBEDDED)."""
     import yt_dlp
 
-    if not url.startswith(("http://", "https://")):
-        raise ResolveError("only http(s) links can be played")
-    t0 = time.time()
+    def make(skip_hls=True):
+        if cookies is None:
+            return _ydl(referer, skip_hls, embedded)
+        ydl = yt_dlp.YoutubeDL(_opts(referer, skip_hls))  # its own: the sign-in is never kept
+        fill_cookies(ydl.cookiejar, cookies)
+        return ydl
+
     try:
-        ydl = _ydl(referer)
+        ydl = make()
         info = ydl.extract_info(url, download=False)
         if info.get("_type") not in ("playlist", "multi_video") and (
                 info.get("is_live") or info.get("live_status") == "is_live") and not any(
                 (f.get("protocol") or "").startswith("m3u8") for f in info.get("formats") or []):
-            ydl = _ydl(referer, skip_hls=False)
+            ydl = make(skip_hls=False)
             info = ydl.extract_info(url, download=False)
     except yt_dlp.utils.DownloadError as e:
         raise ResolveError(_clean_error(e)) from None
     except Exception as e:  # noqa: BLE001 - extractor bugs must not kill the host
         log.exception("yt-dlp crashed on %s", url)
         raise ResolveError(f"yt-dlp: {e}") from None
-    log.info("resolved %s in %.2fs (%s)", site_of(url), time.time() - t0, info.get("extractor_key"))
+    return info, ydl
+
+
+def _embedded(url, referer):
+    """_extract() as YouTube's embedded player, or None when the video does not play there."""
+    try:
+        return _extract(url, referer, embedded=True)
+    except ResolveError as e:
+        log.info("YouTube's embedded player did not play it: %s", e)
+        return None
+
+
+def _extract_youtube(url, referer):
+    """_extract() for a YouTube link, as (info, ydl, signed in). The usual way first, without an
+    account. When YouTube takes this PC for a bot: as its embedded player, still without an account,
+    and so at once for the next EMBEDDED_FOR seconds. The cookies from Chrome come last and only
+    when the user allowed them: for a bot check the embedded player did not get past, and for a
+    video for signed-in viewers."""
+    global _embedded_until, _signed_in_until
+    tried = time.time() < _embedded_until
+    if tried:
+        found = _embedded(url, referer)
+        if found:
+            return (*found, False)
+        # not this video (its owner may forbid embedding): the usual way tells what is wrong
+    bot = time.time() < _signed_in_until
+    if not bot:
+        try:
+            info, ydl = _extract(url, referer)
+        except ResolveError as e:
+            if not _SIGN_IN.search(str(e)):
+                raise
+            bot = "not a bot" in str(e)
+        else:
+            _embedded_until = 0.0  # YouTube is done with the bot check
+            return info, ydl, False
+        if bot and not tried:
+            found = _embedded(url, referer)
+            if found:
+                _embedded_until = time.time() + EMBEDDED_FOR
+                log.info("YouTube takes this PC for a bot: its embedded player is used for %d min "
+                         "(1080p at most)", EMBEDDED_FOR // 60)
+                return (*found, False)
+    if account is None or not account.enabled:
+        _signed_in_until = 0.0
+        raise ResolveError(SIGN_IN)
+    cookies = account.cookies()
+    try:
+        if not cookies:
+            raise ResolveError(SIGN_IN_FAILED)
+        info, ydl = _extract(url, referer, cookies)
+    except ResolveError as e:
+        _signed_in_until = 0.0
+        raise ResolveError(SIGN_IN_FAILED) if _SIGN_IN.search(str(e)) else e from None
+    if bot and time.time() >= _signed_in_until:
+        _signed_in_until = time.time() + SIGNED_IN_FOR
+    return info, ydl, True
+
+
+def resolve(url, referer=None):
+    """Return Media. For a playlist, Media.entries holds the (not yet resolved) items."""
+    if not url.startswith(("http://", "https://")):
+        raise ResolveError("only http(s) links can be played")
+    t0, signed_in = time.time(), False
+    if (urllib.parse.urlsplit(url).hostname or "").lower() in _YOUTUBE_HOSTS:
+        info, ydl, signed_in = _extract_youtube(url, referer)
+    else:
+        info, ydl = _extract(url, referer)
+    log.info("resolved %s in %.2fs (%s%s)", site_of(url), time.time() - t0, info.get("extractor_key"),
+             ", signed in" if signed_in else "")
 
     if info.get("_type") in ("playlist", "multi_video"):
         m = _media(info, url)
@@ -194,7 +286,8 @@ def resolve(url, referer=None):
     m = _media(info, url)
     m.info = info
     m.expires_at = _expiry(info)
-    m.cookiejar = ydl.cookiejar
+    # the relay never gets the account's cookies: the streams are on googlevideo.com, without them
+    m.cookiejar = None if signed_in else ydl.cookiejar
     m.referer = referer
     return m
 

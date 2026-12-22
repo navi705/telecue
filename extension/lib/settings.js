@@ -26,6 +26,7 @@ export const DEFAULTS = Object.freeze({
   sponsorblock: true,
   sb_categories: ["sponsor", "selfpromo", "interaction"],
   idle_minutes: 15,
+  youtube_login: false, // when YouTube asks for a sign-in, let the host use the one in Chrome
   auto_update: true,
   playlist: true, // with a YouTube video opened from a playlist or mix, also queue what follows it
   hotkeys: DEFAULT_HOTKEYS, // global shortcuts the host registers (Windows), action -> "Ctrl+Alt+K"
@@ -62,6 +63,7 @@ export function normalize(raw) {
     sponsorblock: bool(s.sponsorblock, DEFAULTS.sponsorblock),
     sb_categories: categories ?? [...DEFAULTS.sb_categories],
     idle_minutes: Math.min(MAX_IDLE_MINUTES, Math.max(0, idle)),
+    youtube_login: bool(s.youtube_login, DEFAULTS.youtube_login),
     auto_update: bool(s.auto_update, DEFAULTS.auto_update),
     playlist: bool(s.playlist, DEFAULTS.playlist),
     hotkeys: normalizeHotkeys(s.hotkeys),

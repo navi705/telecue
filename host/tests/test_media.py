@@ -8,7 +8,7 @@ from support import MiB, request, within
 from synth import make_mp4, make_webm
 from telecue_host import media
 from telecue_host.formats import Plan
-from telecue_host.media import prepare, prepare_dash, prepare_progressive
+from telecue_host.media import prepare, prepare_dash, prepare_hls, prepare_progressive
 from telecue_host.mediaparse import ParseError
 
 NS = {"d": "urn:mpeg:dash:schema:mpd:2011"}
@@ -199,3 +199,31 @@ def test_wait_available_returns_at_once_for_past_or_missing_times():
     media.wait_available([{"available_at": time.time() - 100}, {"available_at": None}, None])
     media.wait_available([])
     assert time.monotonic() - t < 0.1
+
+
+
+# ---- hls ----------------------------------------------------------------------------------------
+
+PLAYLIST = "#EXTM3U\n#EXT-X-TARGETDURATION:5\n#EXTINF:5.0,\nseg/1.ts\n#EXTINF:5.0,\nseg/2.ts\n#EXT-X-ENDLIST\n"
+TS_HINTS = {"hlsSegmentFormat": "ts", "hlsVideoSegmentFormat": "mpeg2_ts"}
+
+
+@pytest.mark.parametrize("ranges", [True, False])  # YouTube's servers ignore Range for a segment
+def test_hls_tells_the_tv_what_the_segments_are(upstream, ranges):
+    segment = b"\x47" + bytes(187) + b"\x47" + bytes(40_000)
+    upstream.add("/v/seg/1.ts", segment, ranges=ranges)
+    url = upstream.add("/v/index.m3u8", PLAYLIST.encode(), content_type="application/vnd.apple.mpegurl")
+    plan = Plan("hls", single={"format_id": "96", "url": url, "height": 1080})
+    p = prepare_hls(1, ("k", 1), FakeMedia(), plan, 1080)
+    assert (p.content_type, p.path, p.extra) == ("application/x-mpegURL", "/h/index", TS_HINTS)
+    assert p.session.hls_root == url and p.session.hls_max_height == 1080
+    assert [h.range for h in upstream.hits_for("/v/seg/1.ts")][0] == "bytes=0-187"
+    assert not upstream.hits_for("/v/seg/2.ts")
+
+
+def test_hls_still_loads_when_the_first_segment_cannot_be_read(upstream):
+    upstream.add("/v/seg/1.ts", status=404)
+    url = upstream.add("/v/index.m3u8", PLAYLIST.encode())
+    plan = Plan("hls", single={"format_id": "96", "url": url, "height": 1080})
+    p = prepare_hls(1, ("k", 1), FakeMedia(), plan, 1080)
+    assert p.extra == {} and p.session.hls_root == url

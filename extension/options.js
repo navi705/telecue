@@ -37,6 +37,7 @@ const els = {
   sponsorblock: $("sponsorblock"),
   sbCategories: $("sbCategories"),
   idleMinutes: $("idleMinutes"),
+  youtubeLogin: $("youtubeLogin"),
   autoUpdate: $("autoUpdate"),
   hostVersion: $("hostVersion"),
   shortcuts: $("shortcuts"),
@@ -215,6 +216,7 @@ function render() {
     box.checked = settings.sb_categories.includes(box.value);
   }
   if (document.activeElement !== els.idleMinutes) els.idleMinutes.value = String(settings.idle_minutes);
+  els.youtubeLogin.checked = settings.youtube_login;
   els.autoUpdate.checked = settings.auto_update;
   els.toolbar.value = settings.toolbar;
   renderHotkeys();
@@ -335,6 +337,24 @@ async function update(patch, ...focusSelectors) {
   savedTimer = setTimeout(() => els.saved.classList.remove("show"), SAVED_MS);
 }
 
+/**
+ * Reading cookies needs a permission Chrome asks for right here, in answer to the click, before
+ * anything is awaited. The popup around this page may close meanwhile, so the setting is saved at
+ * once and taken back on a no; the worker also turns it off when it finds no permission.
+ */
+function onYoutubeLogin() {
+  const on = els.youtubeLogin.checked;
+  const permissions = ["cookies"];
+  if (on) {
+    chrome.permissions.request({ permissions }).catch(() => false).then((granted) => {
+      if (!granted) update({ youtube_login: false });
+    });
+  } else {
+    chrome.permissions.remove({ permissions }).catch(() => {});
+  }
+  update({ youtube_login: on });
+}
+
 // ---- static parts ---------------------------------------------------------------------------------
 
 function buildForm() {
@@ -366,6 +386,7 @@ function buildForm() {
   els.hdr.addEventListener("change", () => update({ hdr: els.hdr.checked }));
   els.audio.addEventListener("change", () => update({ audio: els.audio.value }));
   els.sponsorblock.addEventListener("change", () => update({ sponsorblock: els.sponsorblock.checked }));
+  els.youtubeLogin.addEventListener("change", onYoutubeLogin);
   els.autoUpdate.addEventListener("change", () => update({ auto_update: els.autoUpdate.checked }));
   els.toolbar.replaceChildren(...TOOLBAR.map((v) => option(v, t("toolbar_" + v))));
   els.toolbar.addEventListener("change", () => update({ toolbar: els.toolbar.value }));

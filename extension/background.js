@@ -8,7 +8,7 @@
 import { HOST_NAME, HostLink } from "./lib/host.js";
 import { pickSources, scanFrame, worthScanning } from "./lib/pagescan.js";
 import { upcomingCount } from "./lib/queue.js";
-import { STORAGE_KEY, loadSettings, migrateSettings, normalize } from "./lib/settings.js";
+import { STORAGE_KEY, loadSettings, migrateSettings, normalize, saveSettings } from "./lib/settings.js";
 import { toastText } from "./lib/toasts.js";
 import { chooseTarget, tabTarget } from "./lib/urls.js";
 import {
@@ -110,6 +110,8 @@ function onHostMessage(message) {
     addToast(toast.level, toast.code, toast.params);
   } else if (message.type === "more_wanted") {
     pageMore(message.rid, message.url);
+  } else if (message.type === "cookies_wanted") {
+    sendCookies(message.rid);
   }
 }
 
@@ -233,6 +235,29 @@ async function pageMore(rid, url) {
   }
   hostRequest("more_found", { rid, entries: found?.entries?.length ? found.entries : null })
     .catch((err) => console.warn("Telecue: more_found not sent:", err?.message || err));
+}
+
+/**
+ * YouTube wants a signed-in viewer, and the user turned on "Use my YouTube sign-in": give the host
+ * the cookies Chrome would send to www.youtube.com, for this one lookup. Null without the setting,
+ * the permission or the cookies; the host then says so.
+ */
+async function sendCookies(rid) {
+  let cookies = null;
+  try {
+    if ((await loadSettings()).youtube_login) {
+      if (await chrome.permissions.contains({ permissions: ["cookies"] })) {
+        cookies = (await chrome.cookies.getAll({ url: "https://www.youtube.com/" }))
+          .map(({ domain, path, name, value }) => ({ domain, path, name, value }));
+      } else {
+        await saveSettings({ youtube_login: false }); // the user said no to Chrome, or took it back
+      }
+    }
+  } catch (err) {
+    console.warn("Telecue: could not read the YouTube sign-in:", err?.message || err);
+  }
+  hostRequest("cookies_found", { rid, cookies })
+    .catch((err) => console.warn("Telecue: cookies_found not sent:", err?.message || err));
 }
 
 // ---- looking inside a page ------------------------------------------------------------------------

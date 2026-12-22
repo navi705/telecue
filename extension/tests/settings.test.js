@@ -20,6 +20,7 @@ test("defaults match the host", () => {
     sponsorblock: true,
     sb_categories: ["sponsor", "selfpromo", "interaction"],
     idle_minutes: 15,
+    youtube_login: false,
     auto_update: true,
     playlist: true,
     hotkeys: {
@@ -41,6 +42,7 @@ test("valid values are kept", () => {
     sponsorblock: false,
     sb_categories: [],
     idle_minutes: 0,
+    youtube_login: true,
     auto_update: false,
     playlist: false,
     hotkeys: {

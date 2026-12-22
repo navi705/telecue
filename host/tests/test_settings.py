@@ -14,7 +14,7 @@ def test_defaults():
     assert s.hdr is False and s.audio == "opus"
     assert s.sponsorblock is True
     assert s.sb_categories == ["sponsor", "selfpromo", "interaction"]
-    assert s.idle_minutes == 15 and s.auto_update is True
+    assert s.idle_minutes == 15 and s.auto_update is True and s.youtube_login is False
     assert s.hotkeys == {"toggle": "Alt+Shift+P", "next": "Alt+Shift+N", "prev": "", "volume_up": "",
                          "volume_down": "", "mute": ""}
     assert s.media_keys is False
@@ -36,10 +36,10 @@ def test_update_all_valid():
     s = Settings()
     s.update({"device": "uuid-1", "codecs": ["h264", "vp9"], "max_height": 1080, "max_fps": 30, "hdr": True,
               "audio": "aac", "sponsorblock": False, "sb_categories": ["intro", "outro"], "idle_minutes": 0,
-              "auto_update": False, "hotkeys": KEYS, "media_keys": True})
+              "youtube_login": True, "auto_update": False, "hotkeys": KEYS, "media_keys": True})
     assert asdict(s) == {"device": "uuid-1", "codecs": ["h264", "vp9"], "max_height": 1080, "max_fps": 30,
                          "hdr": True, "audio": "aac", "sponsorblock": False, "sb_categories": ["intro", "outro"],
-                         "idle_minutes": 0, "auto_update": False, "hotkeys": KEYS, "media_keys": True}
+                         "idle_minutes": 0, "youtube_login": True, "auto_update": False, "hotkeys": KEYS, "media_keys": True}
 
 
 def test_unknown_keys_ignored():

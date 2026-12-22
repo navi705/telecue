@@ -8,6 +8,8 @@ import threading
 import urllib.parse
 
 _URI_ATTR = re.compile(r'URI="([^"]+)"')
+_EXTINF = re.compile(r"#EXTINF:\s*(\d+(?:\.\d*)?)")
+STUB = 0.1  # s: a last segment shorter than this holds no picture
 
 
 class UrlTable:
@@ -69,6 +71,24 @@ def filter_variants(text, max_height):
         i += 1
     keep = [v for v in variants if v[0] <= max_height] or [min(variants, key=lambda v: v[0])]
     return "\n".join(others + [x for v in keep for x in v[1:]]) + "\n"
+
+
+def drop_stub(text):
+    """Drop the last segment of a finished media playlist when it is too short to hold a picture.
+
+    YouTube ends its playlists with a segment of 15 to 60 ms that is empty or holds one audio frame.
+    The TV stops for good when it loads that one, about 10 s before the end of the video."""
+    lines = text.splitlines()
+    if not any(l.strip() == "#EXT-X-ENDLIST" for l in lines):
+        return text
+    uris = [i for i, l in enumerate(lines) if l.strip() and not l.startswith("#")]
+    if len(uris) < 2:
+        return text
+    before, last = uris[-2], uris[-1]
+    found = [m for m in map(_EXTINF.match, lines[before + 1:last]) if m]
+    if not found or float(found[-1].group(1)) >= STUB:
+        return text
+    return "\n".join(lines[:before + 1] + lines[last + 1:]) + "\n"
 
 
 def first_media_playlist(text, playlist_url):

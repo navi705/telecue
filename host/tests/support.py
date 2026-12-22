@@ -40,6 +40,12 @@ class _UpstreamHandler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def handle(self):
+        try:
+            super().handle()
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
+            pass  # the client took the start of a body and hung up
+
     def do_GET(self):
         self._serve(head=False)
 

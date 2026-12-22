@@ -307,6 +307,16 @@ def test_hls_playlists_are_rewritten_and_segments_relayed(upstream, proxy, hls_s
     assert all(h.headers.get("referer") == "https://site.example/" for h in upstream.hits)
 
 
+def test_hls_the_tv_never_sees_the_stub_youtube_ends_a_playlist_with(upstream, proxy):
+    text = "#EXTM3U\n#EXTINF:5.12,\na.ts\n#EXTINF:1.84,\nb.ts\n#EXTINF:0.015,\nstub.ts\n#EXT-X-ENDLIST\n"
+    upstream.add("/yt/index.m3u8", text.encode(), content_type="application/vnd.apple.mpegurl")
+    s = add_session(proxy, hls_root=upstream.url("/yt/index.m3u8"))
+    media = request(proxy.base(s) + "/h/index").body.decode()
+    assert [s.table.get(u.rsplit("/", 1)[1]) for u in uris(media)] == [
+        upstream.url("/yt/a.ts"), upstream.url("/yt/b.ts")]
+    assert "#EXTINF:0.015" not in media and media.endswith("#EXT-X-ENDLIST\n")
+
+
 def test_hls_without_height_limit_keeps_all_variants(upstream, proxy, hls_site):
     s = add_session(proxy, hls_root=upstream.url("/hls/master.m3u8"))
     master = request(proxy.base(s) + "/h/index").body.decode()

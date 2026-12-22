@@ -176,6 +176,39 @@ def test_filter_variants_leaves_media_playlists_alone():
     assert hls.filter_variants(MEDIA, 360) == MEDIA
 
 
+# ---- drop_stub ---------------------------------------------------------------------------------
+
+def vod(*durations, end=True, before_last=""):
+    """A media playlist with one segment for each duration, as YouTube writes them."""
+    out = ["#EXTM3U", "#EXT-X-VERSION:3", "#EXT-X-PLAYLIST-TYPE:VOD", "#EXT-X-TARGETDURATION:6"]
+    for n, d in enumerate(durations):
+        if before_last and n == len(durations) - 1:
+            out.append(before_last)
+        out += [f"#EXTINF:{d},", f"https://rr1.example.com/videoplayback/sq/{n}/file/seg.ts"]
+    return "\n".join(out + (["#EXT-X-ENDLIST"] if end else [])) + "\n"
+
+
+@pytest.mark.parametrize("stub", ["0.015", "0.058", "0.0", "0"])
+def test_drop_stub_takes_the_tail_that_holds_no_picture(stub):
+    assert hls.drop_stub(vod("5.12", "1.84", stub)) == vod("5.12", "1.84")
+
+
+def test_drop_stub_takes_the_tags_of_the_stub_with_it():
+    assert hls.drop_stub(vod("5.12", "1.84", "0.015", before_last="#EXT-X-DISCONTINUITY")) == vod("5.12", "1.84")
+
+
+@pytest.mark.parametrize("text", [
+    vod("5.12", "1.84", "0.1"),              # short, but a real end
+    vod("5.12", "0.015", "1.84"),            # only the last segment counts
+    vod("5.12", "1.84", "0.015", end=False),  # live: more segments follow
+    vod("0.015"),                            # never the only segment
+    MASTER,
+    "",
+])
+def test_drop_stub_leaves_everything_else_alone(text):
+    assert hls.drop_stub(text) == text
+
+
 # ---- first_media_playlist / first_segment ------------------------------------------------------
 
 def test_first_media_playlist():

@@ -324,6 +324,6 @@ class Handler(BaseHTTPRequestHandler):
             text = body.decode("utf-8", "replace")
             if uid == "index" and session.hls_max_height:
                 text = hls.filter_variants(text, session.hls_max_height)
-            text = hls.rewrite(text, final, session.table, self.server.proxy.base(session))
+            text = hls.rewrite(hls.drop_stub(text), final, session.table, self.server.proxy.base(session))
             return self._text(text, "application/vnd.apple.mpegurl", head)
         return self._relay(url, session.headers, head, rng, response=r)
